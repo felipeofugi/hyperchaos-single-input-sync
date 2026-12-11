@@ -1,6 +1,6 @@
 prop: A '·x·8··g·g·f·8|?C·|·' BER 0.519/0.481/0.489 (amostra 0.519/0.491) Tacq nan
-      B 'Secure Transmission' BER 0.000 (amostra 0.023) Tacq 0.223 NRMSE msg 0.637
+      B (semente 5020, T_acq mais próximo da mediana) 'Secure Transmission' BER 0.000 (amostra 0.023) Tacq 0.701 NRMSE msg 0.606
 gul: A '··`=re Transmission' BER 0.444/0.000/0.090 (amostra 0.481/0.047) Tacq 0.318
-      B 'Secure Transmission' BER 0.000 (amostra 0.030) Tacq 0.032 NRMSE msg 0.647
+      B (semente 5032, T_acq mais próximo da mediana) 'Secure Transmission' BER 0.000 (amostra 0.015) Tacq 0.039 NRMSE msg 0.650
 prop: Tacq mediana 0.703 s [p10 0.327, p90 1.330] sem aquisição 0/40; BER médio 0.0041
 gul: Tacq mediana 0.039 s [p10 0.013, p90 0.057] sem aquisição 0/40; BER médio 0.0043

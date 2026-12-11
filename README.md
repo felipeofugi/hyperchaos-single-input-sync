@@ -99,7 +99,7 @@ with exactly these scripts.
 | 6 | `sync_states.pdf` | `code/figures/figuras_artigo.py` | `data/sync/simC_eta0.01.txt` |
 | 7 | `sync_practical.pdf` | `code/figures/figuras_artigo.py` | `data/sync/simC_eta0.01.txt` |
 | 8 | `scheme.pdf` | `code/figures/esquema.tex` | — |
-| 9 | `cenario_referencia.pdf` | `code/jamming/figuras.py` | `data/jamming/cenario.json`, `cenario_series.npz` |
+| 9 | `cenario_referencia.pdf` | `code/jamming/figuras.py` | `data/jamming/cenario.json`, `cenario_series.npz` (scenario B: realization with the median acquisition time) |
 | 10 | `ber_sjr.pdf` | `code/jamming/figuras.py` | `data/jamming/sjr.json` |
 | 11 | `mitigacao_sinc.pdf` | `code/jamming/figuras.py` | `data/jamming/sjr.json` |
 | 12 | `seguranca.pdf` | `code/jamming/figuras.py` | `data/jamming/seguranca.json` |
@@ -127,6 +127,7 @@ with exactly these scripts.
 | Exponents of the systems of Singh & Roy (Sec. II-A) | `screen50.c` in `run_system.sh` | `data/system/screen50.txt` |
 | Lyapunov spectrum and Kaplan-Yorke dimension, Eq. (5) | `code/system/lyap_longo.py` | `data/system/lyap_longo.json` |
 | Periodic, chaotic and hyperchaotic ranges of r (Sec. II-C) | `hg4d.c` (mode `bif`) | `data/system/ly_r.txt` |
+| Multistability for (k, d) = (3.5, 1.25) (Sec. II-C) | `code/system/multistability.py` | `data/system/multistability.json` |
 | Proposition 2 (symbolic verification of the proof) | `code/absorbing/prop2_verifica.py` | `data/absorbing/prop2_log.txt` |
 | SOS search at weighted degrees 6 and 8 (Sec. III-B) | `code/absorbing/run_margin.py`, `sos_w.py` (`WITH_SOS=1`) | `data/absorbing/sos_margins_D*.txt` |
 | Theorem 1 and Appendix A: identities, sphere maxima, SOS bound, constants | `symcheck.py`, `const.py`, `sos_mh3.py`, `regions.py` in `code/absorbing/` | `data/absorbing/*_log.txt`, `regions_best.json` |
@@ -135,6 +136,7 @@ with exactly these scripts.
 | Theorem 3 and Appendix B: cascade refinement | `code/sync/theory3.py`, `lmi_refine.py` | `data/sync/theory3.json`, `lmi_refine.json` |
 | Sec. V-C: conditional exponent, random initial conditions, gain sweep | `cle.c`, `hg4d.c`, `code/sync/sweep_summary.py` | `data/sync/cle.txt`, `random_ic.txt`, `gain_sweep.txt` |
 | Sec. V-D: choice of the gain, acquisition times, attenuation, BER floors | `code/jamming/exp_ganho.py`, `exp_cenario.py`, `exp_sjr.py` | `data/jamming/ganho.json`, `cenario.json`, `sjr.json` |
+| Fig. 10: bootstrap over realizations versus Wilson intervals | `code/jamming/ber_bootstrap.py` | `data/jamming/ber_bootstrap.json` |
 
 `python code/check_paper_values.py` recomputes all of these values from `data/` and writes a
 side-by-side comparison with the numbers printed in the paper to `data/paper_values_check.txt`.

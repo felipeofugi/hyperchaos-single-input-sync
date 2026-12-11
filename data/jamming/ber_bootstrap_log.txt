@@ -1,0 +1,3 @@
+gauss_pulsado  largura bootstrap/Wilson: mediana 0.91, máximo 1.54 (108 pontos com erros)
+tom_sjr_ge_30  largura bootstrap/Wilson: mediana 1.07, máximo 3.09 (12 pontos com erros)
+tom_sjr_lt_30  largura bootstrap/Wilson: mediana 0.77, máximo 1.13 (42 pontos com erros)

@@ -57,14 +57,18 @@
   chaotic from                                               paper 17.9         repro 17.9           OK
   periodic windows (|lambda_1| < 0.02) inside the chaotic range 18.6 19.0 19.3
   nominal r = 22 is hyperchaotic (lambda_2 at r = 22)        paper 0.6          repro 0.6143         ~OK
+  multistability, (k, d) = (3.5, 1.25): ICs of 40 on the hyperchaotic attractor paper 27           repro 27             OK
+  multistability: ICs of 40 on the periodic orbit            paper 7            repro 7              OK
+  multistability: ICs of 40 on a chaotic, nonhyperchaotic set paper 6            repro 6              OK
+  largest growth rate of H in the (x2, x4) plane with the port paper 25.2         repro 25.18          OK
 
 == Section III, Theorem 1, Table II, Appendix A: absorbing set
   sigma                                                      paper 8            repro 8              OK
   s*                                                         paper 0.035        repro 0.035          OK
-  c_E                                                        paper 6.81e-5      repro 6.813e-05      OK
+  c_E                                                        paper 6.8129e-5    repro 6.813e-05      OK
   chi                                                        paper 0.72         repro 0.72           OK
   c_1(8)                                                     paper 1.4252       repro 1.425          OK
-  E*                                                         paper 2.361e6      repro 2.361e+06      OK
+  E*                                                         paper 2.36115e6    repro 2.361e+06      OK
   epsilon_0                                                  paper 2.72e-4      repro 2.724e-04      OK
   M1 (rigorous)                                              paper 534.8        repro 534.8          OK
   M2 = M4 (rigorous)                                         paper 1852.6       repro 1853           OK
@@ -73,13 +77,14 @@
   nu_delta                                                   paper 0.781        repro 0.781          OK
   nu_G                                                       paper 36.94        repro 36.94          OK
   g_*                                                        paper 593.05       repro 593            OK
-  E_req                                                      paper 7.86e5       repro 7.865e+05      OK
+  E_req                                                      paper 7.865e5      repro 7.865e+05      OK
   bound of dV_B/dt divided by E at E*                        paper -0.0233      repro -0.02328       OK
   bound of dV_A/dt divided by E at E*                        paper -2.72e-4     repro -2.724e-04     OK
-  g_G = 17.69/sqrt(3)                                        paper 10.21        repro 10.21          OK
-  max |Pi| on the unit sphere                                paper 30.69        repro 30.69          OK
+  g_G = 17.692/sqrt(3)                                       paper 10.2145      repro 10.21          OK
+  Step 6: V*/chi + g_G/c_E (paper: < E_abs = 3.432e6)        3.4293e+06
+  max |Pi| on the unit sphere (rounded up)                   paper 30.692       repro 30.69          OK
   max |-396 u x2 + 156.8 u x4| on the unit sphere            paper 212.96       repro 213            OK
-  max |G| on the unit sphere                                 paper 17.69        repro 17.69          OK
+  max |G| on the unit sphere (rounded up)                    paper 17.692       repro 17.69          OK
   max |dE/dt| (no disturbance) on the unit sphere            paper 32           repro 32             OK
   max |C| on the unit sphere (numerical, <= 18)              paper 18           repro 17.68          ~OK
   SOS certificate of |C| <= 18: min. eigenvalue of Gram      paper 22.8         repro 22.79          OK
@@ -91,8 +96,8 @@
   Prop. 2: axis coefficients (x1 axis)                       paper True         repro True           OK
   Prop. 2: axis coefficients (x2 axis)                       paper True         repro True           OK
   Prop. 2: feasible points in random search                  paper 0            repro 0              OK
-  SOS search, weighted degree 6: margins tau*                -1.94e-04 -5.16e-05 -2.66e-04 -5.68e-05  (paper: between -2.7e-4 and -2e-6, no certificate)
-  SOS search, weighted degree 8: margins tau*                -1.75e-06 -1.34e-05 -3.23e-06 -2.13e-06  (paper: between -2.7e-4 and -2e-6, no certificate)
+  SOS search, weighted degree 6: margins tau*                -1.94e-04 -5.16e-05 -2.66e-04 -5.68e-05  (paper: between -2.7e-4 and -5e-5, no certificate)
+  SOS search, weighted degree 8: margins tau*                -1.75e-06 -1.34e-05 -3.23e-06 -2.13e-06  (paper: between -1.4e-5 and -1.7e-6, inconclusive)
   Table II, observed supremum M_1 (36 runs)                  paper 2.91         repro 2.91           OK
   Table II, observed supremum M_2 (36 runs)                  paper 17.29        repro 17.29          OK
   Table II, observed supremum M_3 (36 runs)                  paper 235.6        repro 235.6          OK
@@ -121,6 +126,12 @@
   Remark 2: kappa3 with the rigorous box                     paper 5.9e7        repro 5.934e+07      OK
   LMI, alpha = 0.62: minimal kappa1 with diagonal P          paper 1.14e6       repro 1.145e+06      OK
   LMI, alpha = 0.62: minimal kappa1 with P34                 paper 5.59e5       repro 5.592e+05      OK
+  LMI, alpha = 0.1: minimal kappa1 with diagonal P           paper 8.20e5       repro 8.197e+05      OK
+  LMI, alpha = 0.1: minimal kappa1 with P34                  paper 3.81e5       repro 3.811e+05      OK
+  LMI halves the gain: ratio P34/diagonal, alpha = 0.1       paper 0.5          repro 0.465          ~OK
+  LMI halves the gain: ratio P34/diagonal, alpha = 0.25      paper 0.5          repro 0.4635         ~OK
+  LMI halves the gain: ratio P34/diagonal, alpha = 0.5       paper 0.5          repro 0.4728         ~OK
+  LMI halves the gain: ratio P34/diagonal, alpha = 0.62      paper 0.5          repro 0.4884         ~OK
   design margin over the LMI optimum, %                      paper 12           repro 12.2           OK
   Theorem 4 design kappa1                                    paper 6.27e5       repro 6.274e+05      OK
   Theorem 4 design kappa3                                    paper 3511         repro 3511           OK
@@ -225,6 +236,7 @@
   prop B: decoded text                                       paper Secure Transmission repro Secure Transmission OK
   prop B: BER                                                paper 0.000        repro 0              OK
   prop B: BER (sample-wise)                                  paper 0.023        repro 0.02256        OK
+  prop B: T_acq of the realization shown in Fig. 9 (median of the 40) paper 0.70         repro 0.7008         OK
   prop B: T_acq median over 40 ICs (s)                       paper 0.70         repro 0.703          OK
   prop B: T_acq 10th pct. over 40 ICs (s)                    paper 0.33         repro 0.3269         OK
   prop B: T_acq 90th pct. over 40 ICs (s)                    paper 1.33         repro 1.33           OK
@@ -234,7 +246,8 @@
   gul A: BER (sample-wise)                                   paper 0.047        repro 0.04717        OK
   gul B: decoded text                                        paper Secure Transmission repro Secure Transmission OK
   gul B: BER                                                 paper 0.000        repro 0              OK
-  gul B: BER (sample-wise)                                   paper 0.030        repro 0.03008        OK
+  gul B: BER (sample-wise)                                   paper 0.015        repro 0.01504        OK
+  gul B: T_acq of the realization shown in Fig. 9 (median of the 40) paper 0.04         repro 0.03883        OK
   gul B: T_acq median over 40 ICs (s)                        paper 0.04         repro 0.03923        OK
   gul B: T_acq 10th pct. over 40 ICs (s)                     paper 0.01         repro 0.01337        OK
   gul B: T_acq 90th pct. over 40 ICs (s)                     paper 0.06         repro 0.05655        OK
@@ -288,9 +301,12 @@
   tone on sync. channel, BER at 30 dB, benchmark             paper 0.35         repro 0.3471         OK
   BER floor (Gaussian, sync. channel, SJR 40 dB; paper: 2-4e-3) prop 2.5e-03, bench 3.8e-03
   no disturbances: bit errors up to SJR = 30 dB (1596 bits)  paper 0            repro 0              OK
+  Fig. 10: bootstrap/Wilson width, Gaussian and pulsed (median) paper 0.9          repro 0.9064         OK
+  Fig. 10: bootstrap/Wilson width, Gaussian and pulsed (maximum) paper 1.5          repro 1.544          OK
+  Fig. 10: bootstrap/Wilson width, tone at SJR >= 30 dB (maximum, about 3) paper 3            repro 3.094          ~OK
 
 == Table VIII, Fig. 12: confidentiality and key sensitivity
-  prop: legitimate BER                                       paper 0.0050       repro 0.005013       OK
+  prop: legitimate BER (mean of the 40 realizations of Table VI) paper 0.0041       repro 0.004135       OK
   prop: Kendall tau (mean)                                   paper 0.007        repro 0.007278       OK
   prop: Kendall |tau| (max)                                  paper 0.18         repro 0.1788         OK
   prop: entropy (bits)                                       paper 1.89         repro 1.889          OK
@@ -299,7 +315,7 @@
   prop: HP cutoff (Hz)                                       paper 60           repro 60             OK
   prop: key-effective parameters                             paper 9/10         repro 9/10           OK
   prop: the inert parameter                                  paper c            repro c              OK
-  gul: legitimate BER                                        paper 0.0006       repro 6.266e-04      OK
+  gul: legitimate BER (mean of the 40 realizations of Table VI) paper 0.0043       repro 0.004323       OK
   gul: Kendall tau (mean)                                    paper 0.003        repro 0.003257       OK
   gul: Kendall |tau| (max)                                   paper 0.12         repro 0.1239         OK
   gul: entropy (bits)                                        paper 1.95         repro 1.952          OK
@@ -331,4 +347,4 @@
   decoded text of the original protocol (scenario A, k = 100) paper ..`=re Transmission repro ..`=re Transmission OK
   simulations in the jamming study (about 3000)              paper 3000         repro 3026           ~OK
 
-Summary: OK 276, ~OK 14
+Summary: OK 286, ~OK 19

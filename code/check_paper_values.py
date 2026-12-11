@@ -170,27 +170,39 @@ if Lr is not None:
     chk("nominal r = 22 is hyperchaotic (lambda_2 at r = 22)", "0.6", l2[np.argmin(abs(r - 22))], approx=0.5)
 else:
     chk("Fig. 3 data", "-", None)
+MS = load_json("system", "multistability.json")
+if MS:
+    chk("multistability, (k, d) = (3.5, 1.25): ICs of 40 on the hyperchaotic attractor", "27", MS["counts"].get("hyperchaotic", 0))
+    chk("multistability: ICs of 40 on the periodic orbit", "7", MS["counts"].get("regular", 0))
+    chk("multistability: ICs of 40 on a chaotic, nonhyperchaotic set", "6", MS["counts"].get("chaotic", 0))
+else:
+    chk("multistability.json", "-", None)
+# porto linear: maior taxa de crescimento de H no plano (x2, x4)
+chk("largest growth rate of H in the (x2, x4) plane with the port", "25.2",
+    2 * np.linalg.eigvalsh(np.array([[10.0, 6.0], [6.0, -1.3]])).max())
 
 # =============================================================================
 section("Section III, Theorem 1, Table II, Appendix A: absorbing set")
 RB = load_json("absorbing", "regions_best.json")
 if RB:
-    chk("sigma", "8", RB["sigma"]); chk("s*", "0.035", RB["sstar"]); chk("c_E", "6.81e-5", RB["a"])
+    chk("sigma", "8", RB["sigma"]); chk("s*", "0.035", RB["sstar"]); chk("c_E", "6.8129e-5", RB["a"])
     chk("chi", "0.72", RB["lam"]); chk("c_1(8)", "1.4252", RB["c1"])
-    chk("E*", "2.361e6", RB["Estar"]); chk("epsilon_0", "2.72e-4", RB["eps0"])
+    chk("E*", "2.36115e6", RB["Estar"]); chk("epsilon_0", "2.72e-4", RB["eps0"])
     chk("M1 (rigorous)", "534.8", RB["M1"]); chk("M2 = M4 (rigorous)", "1852.6", RB["M2"])
     chk("M3 (rigorous)", "1.236e7", RB["M3"]); chk("E_abs", "3.432e6", RB["Eabs"])
     chk("nu_delta", "0.781", RB["D"]); chk("nu_G", "36.94", RB["cnG"])
-    chk("g_*", "593.05", RB["gmid"]); chk("E_req", "7.86e5", RB["Ereq"])
+    chk("g_*", "593.05", RB["gmid"]); chk("E_req", "7.865e5", RB["Ereq"])
     chk("bound of dV_B/dt divided by E at E*", "-0.0233", RB["boundB_over_E"])
     chk("bound of dV_A/dt divided by E at E*", "-2.72e-4", RB["boundA_over_E"])
-    chk("g_G = 17.69/sqrt(3)", "10.21", 17.692 / np.sqrt(3))
+    chk("g_G = 17.692/sqrt(3)", "10.2145", 17.692 / np.sqrt(3))
+    note("Step 6: V*/chi + g_G/c_E (paper: < E_abs = 3.432e6)",
+         "%.4e" % ((RB["Estar"] + 0.11 * RB["sigma"]) / RB["lam"] + 17.692 / np.sqrt(3) / RB["a"]))
 else:
     chk("regions_best.json", "-", None)
 C = read("absorbing", "const_log.txt")
-chk("max |Pi| on the unit sphere", "30.69", num(r"mosc=(\S+)", C))
+chk("max |Pi| on the unit sphere (rounded up)", "30.692", num(r"mosc=(\S+)", C))
 chk("max |-396 u x2 + 156.8 u x4| on the unit sphere", "212.96", num(r"mH2=(\S+)", C))
-chk("max |G| on the unit sphere", "17.69", num(r"mG=(\S+)", C))
+chk("max |G| on the unit sphere (rounded up)", "17.692", num(r"mG=(\S+)", C))
 chk("max |dE/dt| (no disturbance) on the unit sphere", "32", num(r"mEd=(\S+)", C))
 chk("max |C| on the unit sphere (numerical, <= 18)", "18", num(r"mH3=(\S+)", C), approx=0.01)
 chk("SOS certificate of |C| <= 18: min. eigenvalue of Gram", "22.8", num(r"tau\* =\s*(\S+)", read("absorbing", "sos_mh3_log.txt")))
@@ -211,12 +223,14 @@ if P2:
     chk("Prop. 2: feasible points in random search", "0", num(r"esperado 0\):\s*(\d+)", P2))
 else:
     chk("Prop. 2 check", "-", None)
+SOS_PAPER = {6: "(paper: between -2.7e-4 and -5e-5, no certificate)",
+             8: "(paper: between -1.4e-5 and -1.7e-6, inconclusive)"}
 for Dg in (6, 8):
     T = read("absorbing", "sos_margins_D%d.txt" % Dg)
     if T:
         taus = [float(v) for v in re.findall(r"tau=(\S+)", T) if v != "None"]
         note("SOS search, weighted degree %d: margins tau*" % Dg, " ".join("%.2e" % v for v in taus)
-             + "  (paper: between -2.7e-4 and -2e-6, no certificate)")
+             + "  " + SOS_PAPER[Dg])
     else:
         note("SOS search, weighted degree %d" % Dg, "not run (WITH_SOS=1 ./reproduce.sh absorbing)")
 MB = load_txt("system", "master_box_runs.txt")
@@ -250,6 +264,12 @@ if LF and LS:
     v = LF["relatorio|0.62"]
     chk("LMI, alpha = 0.62: minimal kappa1 with diagonal P", "1.14e6", v["k1_diag"])
     chk("LMI, alpha = 0.62: minimal kappa1 with P34", "5.59e5", v["sol"]["k1"] / 1.02)   # lmi_final.py stores 1.02 x optimum
+    v1 = LF["relatorio|0.1"]
+    chk("LMI, alpha = 0.1: minimal kappa1 with diagonal P", "8.20e5", v1["k1_diag"])
+    chk("LMI, alpha = 0.1: minimal kappa1 with P34", "3.81e5", v1["sol"]["k1"] / 1.02)
+    for al in ("0.1", "0.25", "0.5", "0.62"):
+        va = LF["relatorio|%s" % al]
+        chk("LMI halves the gain: ratio P34/diagonal, alpha = %s" % al, "0.5", va["sol"]["k1"] / 1.02 / va["k1_diag"], approx=0.1)
     w = LS["relatorio|0.62|frac=0.1|eta=0.0"]
     chk("design margin over the LMI optimum, %", "12", 100 * (w["k1"] / (v["sol"]["k1"] / 1.02) - 1))
     chk("Theorem 4 design kappa1", "6.27e5", w["k1"]); chk("Theorem 4 design kappa3", "3511", w["k3"])
@@ -354,8 +374,8 @@ if GA:
 section("Table VI and Fig. 9: reference scenarios")
 if CE:
     dot = lambda s: s.replace("·", ".")
-    for nome, rows in (("prop", dict(A_txt=".x.8..g.g.f.8|?C.|.", A=["0.519", "0.481", "0.491"], B=["0.000", "0.023"], acq=["0.70", "0.33", "1.33"])),
-                       ("gul", dict(A_txt="..`=re Transmission", A=["0.444", "0.000", "0.047"], B=["0.000", "0.030"], acq=["0.04", "0.01", "0.06"]))):
+    for nome, rows in (("prop", dict(A_txt=".x.8..g.g.f.8|?C.|.", A=["0.519", "0.481", "0.491"], B=["0.000", "0.023"], acq=["0.70", "0.33", "1.33"], fig="0.70")),
+                       ("gul", dict(A_txt="..`=re Transmission", A=["0.444", "0.000", "0.047"], B=["0.000", "0.015"], acq=["0.04", "0.01", "0.06"], fig="0.04"))):
         A, B, Q = CE[nome]["A"], CE[nome]["B"], CE[nome]["acq"]
         chk("%s A: decoded text" % nome, rows["A_txt"], dot(A["integra"]["texto"]))
         chk("%s A: BER_trans" % nome, rows["A"][0], A["integra"]["ber_trans"])
@@ -364,6 +384,7 @@ if CE:
         chk("%s B: decoded text" % nome, "Secure Transmission", B["integra"]["texto"])
         chk("%s B: BER" % nome, rows["B"][0], B["integra"]["ber_total"])
         chk("%s B: BER (sample-wise)" % nome, rows["B"][1], B["amostra"]["ber_total"])
+        chk("%s B: T_acq of the realization shown in Fig. 9 (median of the 40)" % nome, rows["fig"], B["t_acq"])
         for lab, p, v in zip(("median", "10th pct.", "90th pct."), rows["acq"], (Q["mediana"], Q["p10"], Q["p90"])):
             chk("%s B: T_acq %s over 40 ICs (s)" % (nome, lab), p, v)
     chk("prop A: T_acq (not acquired in 2 s)", "nan", "nan" if CE["prop"]["A"]["t_acq"] is None or np.isnan(CE["prop"]["A"]["t_acq"]) else _fmt(CE["prop"]["A"]["t_acq"]))
@@ -418,15 +439,24 @@ if SJ:
     chk("no disturbances: bit errors up to SJR = 30 dB (1596 bits)", "0", float(sum(z)))
     nsim = len(SJ["execucoes"])
 
+BB = load_json("jamming", "ber_bootstrap.json")
+if BB:
+    R = BB["resumo"]
+    chk("Fig. 10: bootstrap/Wilson width, Gaussian and pulsed (median)", "0.9", R["gauss_pulsado"]["mediana"])
+    chk("Fig. 10: bootstrap/Wilson width, Gaussian and pulsed (maximum)", "1.5", R["gauss_pulsado"]["maximo"])
+    chk("Fig. 10: bootstrap/Wilson width, tone at SJR >= 30 dB (maximum, about 3)", "3", R["tom_sjr_ge_30"]["maximo"], approx=0.05)
+else:
+    chk("ber_bootstrap.json", "-", None)
+
 section("Table VIII, Fig. 12: confidentiality and key sensitivity")
 SG = load_json("jamming", "seguranca.json")
 if SG:
-    for nome, ps in (("prop", ["0.0050", "0.007", "0.18", "1.89", "0.46", "0.061", "60", "9/10"]),
-                     ("gul", ["0.0006", "0.003", "0.12", "1.95", "0.47", "0.051", "60", "5/8"])):
+    for nome, ps in (("prop", ["0.0041", "0.007", "0.18", "1.89", "0.46", "0.061", "60", "9/10"]),
+                     ("gul", ["0.0043", "0.003", "0.12", "1.95", "0.47", "0.051", "60", "5/8"])):
         S = SG[nome]; i = int(np.argmin(S["hp"])); d = SG["deltas"]; i10 = d.index(0.1)
-        vals = [S["ber_legitimo"], S["kendall"], S["kendall_abs_max"], S["ent_s"], S["direto"], S["hp"][i], float(SG["fcs"][i]),
+        vals = [CE[nome]["acq"]["ber_msg"], S["kendall"], S["kendall_abs_max"], S["ent_s"], S["direto"], S["hp"][i], float(SG["fcs"][i]),
                 "%d/%d" % (sum(v[i10] >= 0.1 for v in S["chave"].values()), len(S["chave"]))]
-        for lab, p, v in zip(("legitimate BER", "Kendall tau (mean)", "Kendall |tau| (max)", "entropy (bits)", "direct attack BER",
+        for lab, p, v in zip(("legitimate BER (mean of the 40 realizations of Table VI)", "Kendall tau (mean)", "Kendall |tau| (max)", "entropy (bits)", "direct attack BER",
                               "HP attack BER (min)", "HP cutoff (Hz)", "key-effective parameters"), ps, vals):
             chk("%s: %s" % (nome, lab), p, v)
         if nome == "prop":

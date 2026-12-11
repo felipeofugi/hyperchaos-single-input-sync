@@ -17,8 +17,10 @@ import cenario as ce
 import comunicacao as cm
 
 T_PRE = 4.0
-SEED_B = 7
 NMC = 40
+SEED0 = 5000   # sementes das NMC realizações do estudo de aquisição: SEED0 + j
+# O cenário B mostrado na Fig. 9 é, para cada esquema, a realização do estudo de
+# aquisição cujo T_acq é o mais próximo da mediana (realização típica, não escolhida a dedo).
 
 
 def _acq(arg):
@@ -37,11 +39,24 @@ def main():
            "amp": {n: ce.SIS[n]["amp"] for n in ce.SIS},
            "F": {n: ce.SIS[n]["F"] for n in ce.SIS},
            "ganhos": {n: [ce.SIS[n]["k1"], ce.SIS[n]["k3"]] for n in ce.SIS}}
+    # estudo de aquisição (NMC CIs aleatórias); define também a realização típica do cenário B
+    with Pool() as pool:
+        acq = pool.map(_acq, [(n, SEED0 + j) for n in ce.SIS for j in range(NMC)])
+    seed_b, acq_out = {}, {}
+    for nome in ce.SIS:
+        ta = np.array([a for (n, a, _) in acq if n == nome])
+        bb = np.array([b for (n, _, b) in acq if n == nome])
+        med = float(np.nanmedian(ta))
+        seed_b[nome] = SEED0 + int(np.nanargmin(np.abs(ta - med)))
+        acq_out[nome] = dict(t=ta.tolist(), mediana=med,
+                             p10=float(np.nanpercentile(ta, 10)), p90=float(np.nanpercentile(ta, 90)),
+                             nao_adquiriu=int(np.sum(np.isnan(ta))), ber_msg=float(np.mean(bb)),
+                             seed_cenario_B=seed_b[nome])
     series = {}
     for nome in ce.SIS:
         ra = ce.transmite(nome, 0.0, "gauss", ce.SJR_REF_D, ce.SJR_REF_C, 0, "artigo", guarda=True)
-        rb = ce.transmite(nome, T_PRE, "gauss", ce.SJR_REF_D, ce.SJR_REF_C, SEED_B, "aleatoria", guarda=True)
-        out[nome] = dict(A=resumo(ra), B=resumo(rb))
+        rb = ce.transmite(nome, T_PRE, "gauss", ce.SJR_REF_D, ce.SJR_REF_C, seed_b[nome], "aleatoria", guarda=True)
+        out[nome] = dict(A=resumo(ra), B=dict(resumo(rb), seed=seed_b[nome]))
         for tag, r in (("A", ra), ("B", rb)):
             S = r["serie"]; s = ce.SIS[nome]; c = s["carrier"]; d = s["drive"]
             dec = 10
@@ -64,16 +79,11 @@ def main():
         print(f"{nome}: A '{ra['integra']['texto']}' BER {ra['integra']['ber_trans']:.3f}/{ra['integra']['ber_reg']:.3f}/"
               f"{ra['integra']['ber_total']:.3f} (amostra {ra['amostra']['ber_trans']:.3f}/{ra['amostra']['ber_reg']:.3f}) "
               f"Tacq {ra['t_acq']:.3f}")
-        print(f"      B '{rb['integra']['texto']}' BER {rb['integra']['ber_total']:.3f} (amostra {rb['amostra']['ber_total']:.3f}) "
+        print(f"      B (semente {seed_b[nome]}, T_acq mais próximo da mediana) '{rb['integra']['texto']}' "
+              f"BER {rb['integra']['ber_total']:.3f} (amostra {rb['amostra']['ber_total']:.3f}) "
               f"Tacq {rb['t_acq']:.3f} NRMSE msg {rb['nrmse_msg']:.3f}")
-    with Pool() as pool:
-        acq = pool.map(_acq, [(n, 5000 + j) for n in ce.SIS for j in range(NMC)])
     for nome in ce.SIS:
-        ta = np.array([a for (n, a, _) in acq if n == nome])
-        bb = np.array([b for (n, _, b) in acq if n == nome])
-        out[nome]["acq"] = dict(t=ta.tolist(), mediana=float(np.nanmedian(ta)),
-                                p10=float(np.nanpercentile(ta, 10)), p90=float(np.nanpercentile(ta, 90)),
-                                nao_adquiriu=int(np.sum(np.isnan(ta))), ber_msg=float(np.mean(bb)))
+        out[nome]["acq"] = acq_out[nome]
         q = out[nome]["acq"]
         print(f"{nome}: Tacq mediana {q['mediana']:.3f} s [p10 {q['p10']:.3f}, p90 {q['p90']:.3f}] "
               f"sem aquisição {q['nao_adquiriu']}/{NMC}; BER médio {q['ber_msg']:.4f}")

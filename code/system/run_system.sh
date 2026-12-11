@@ -7,6 +7,7 @@
 #   data/system/base_lyapunov.txt      Lyapunov spectrum of the base system (Sec. II-A)
 #   data/system/screen50.txt           exponents of the systems of Singh & Roy (2018) (Sec. II-A)
 #   data/system/master_box_runs.txt    36 long runs of the disturbed master (Table II, rows 2-3)
+#   data/system/multistability.json    40 random ICs for (k, d) = (3.5, 1.25) (Sec. II-C)
 # Usage: ./run_system.sh   (about 1 min on 12 cores)
 source "$(dirname "$0")/../common.sh"
 OUT=$ROOT/data/system
@@ -40,4 +41,5 @@ rm -rf "$TMP"
 
 pylog "$OUT/equilibria_log.txt" equilibria.py
 pylog "$OUT/lyap_longo_log.txt" lyap_longo.py
+pylog "$OUT/multistability_log.txt" multistability.py
 echo "system: done"
