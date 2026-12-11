@@ -1,0 +1,1 @@
+min eig margin tau* = 22.79402473942716 (>0 => certificate robust to rounding)

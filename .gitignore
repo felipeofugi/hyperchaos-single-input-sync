@@ -1,0 +1,15 @@
+# compiled C programs and temporary files
+build/
+*.o
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+# LaTeX intermediate files (scheme figure)
+*.aux
+*.log
+*.fls
+*.fdb_latexmk
+# SOS solver dumps (large, not needed)
+*.pkl

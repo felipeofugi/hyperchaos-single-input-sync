@@ -1,0 +1,13 @@
+W4 reduzido = (720*w16*x3*x4**2 - 60*w36*x3*x4**2 + 5328*w38*x1**2*x3 + 444*w38*x2**2*x3 + 444*w38*x3*x4**2 + 5328*w45*x1**4 + 888*w45*x1**2*x2**2 + 888*w45*x1**2*x4**2 + 37*w45*x2**4 + 74*w45*x2**2*x4**2 + 37*w45*x4**4 + 5328*w8*x3**2)/5328
+W4 tem a forma A*E^2 + x3*(D*rho + G*x4^2) + c3*x3^2: True [{A: w45/144, D: w38/12, G: 5*w16/37 - 5*w36/444 + w38/12, c3: w8}]
+
+eixo x1: x1**4*(lambda*w45 - 64*w45) + x1**2*(lambda*w38*x3 - 6*w28*x3 - 37*w38*x3) + x3**2*(lambda*w8 - 10*w8)
+eixo x2: lambda*w45*x2**4/144 + 3*w38*x2**4/2 + 5*w45*x2**4/18 + x3**2*(lambda*w8 - 10*w8) + x3*(lambda*w38*x2**2/12 + w28*x2**2/2 + 5*w38*x2**2/4 + 36*w8*x2**2)
+coeficientes livres remanescentes de W: [w0, w1, w10, w15, w16, w2, w22, w23, w28, w3, w35, w36, w38, w45, w5, w6, w8, w9]
+
+conferência dos coeficientes nos eixos:
+  eixo x1: True
+  eixo x2: True
+  gamma1 + 12*gamma2 = 24*(18*c3 - lambda_*sigma1 + 11*sigma1) (q12 eliminado: True )
+  432(264-24λ)σ1 - 2(10-λ)(α1+144α2) = -576*(lambda_ - 12)*(lambda_ + 9*sigma1 - 10)
+  pontos viáveis na busca aleatória (esperado 0): 0

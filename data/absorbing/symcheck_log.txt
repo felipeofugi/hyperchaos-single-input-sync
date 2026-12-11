@@ -1,0 +1,3 @@
+dV_A identity: True
+dV_B identity: True
+kappa check: 4107/25  44.4/sqrt12 == kappa: True

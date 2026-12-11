@@ -1,0 +1,334 @@
+
+== Section II-A: base system (system 36 of Singh & Roy, 2018)
+  Lyapunov exponent lambda_1 (mean of 3 ICs, T=1e4)          paper 1.292        repro 1.292          OK
+  Lyapunov exponent lambda_2 (mean of 3 ICs, T=1e4)          paper 0.000        repro -1.000e-04     OK
+  Lyapunov exponent lambda_3 (mean of 3 ICs, T=1e4)          paper -12.292      repro -12.29         OK
+  sum of exponents = divergence -a+c-n                       paper -11          repro -11            OK
+  screening, system 36 (h=1e-3, T=500)                       36 LE= 1.3095 0.0024 -12.3119 | range x[-0.84,0.85] y[-3.29,3.30] z[0.11,14.77]
+
+== Table I: equilibria and eigenvalues
+  number of real roots of the quartic                        paper 2            repro 2              OK
+  E0: x_1                                                    paper 0            repro 0              OK
+  E0: x_2                                                    paper 0            repro 0              OK
+  E0: x_3                                                    paper 0            repro 0              OK
+  E0: x_4                                                    paper 0            repro -0             OK
+  E0: eigenvalue (real part)                                 paper 4.35         repro 4.35           OK
+  E0: eigenvalue (real part)                                 paper -5           repro -5             OK
+  E0: eigenvalue (real part)                                 paper -16          repro -16            OK
+  E0: eigenvalue (imaginary part)                            paper 13.71        repro 13.71          OK
+  E0 unstable                                                paper True         repro True           OK
+  E1: x_1                                                    paper 0.219        repro 0.219          OK
+  E1: x_2                                                    paper 1.118        repro 1.118          OK
+  E1: x_3                                                    paper 4.497        repro 4.497          OK
+  E1: x_4                                                    paper -0.239       repro -0.2395        OK
+  E1: eigenvalue (real part)                                 paper 12.13        repro 12.13          OK
+  E1: eigenvalue (real part)                                 paper -8.10        repro -8.103         OK
+  E1: eigenvalue (real part)                                 paper -8.16        repro -8.163         OK
+  E1: eigenvalue (imaginary part)                            paper 18.18        repro 18.18          OK
+  E1 unstable                                                paper True         repro True           OK
+  E2: x_1                                                    paper 0.518        repro 0.5178         OK
+  E2: x_2                                                    paper 20.55        repro 20.55          OK
+  E2: x_3                                                    paper 1520.1       repro 1520           OK
+  E2: x_4                                                    paper 205.3        repro 205.3          OK
+  E2: eigenvalue (real part)                                 paper 159.9        repro 159.9          OK
+  E2: eigenvalue (real part)                                 paper -0.81        repro -0.8086        OK
+  E2: eigenvalue (real part)                                 paper -331.4       repro -331.4         OK
+  E2: eigenvalue (imaginary part)                            paper 394.1        repro 394.1          OK
+  E2 unstable                                                paper True         repro True           OK
+
+== Eq. (5), Fig. 2: Lyapunov spectrum and Kaplan-Yorke dimension
+  lambda_1 (mean of 3 ICs, T=1e4)                            paper 2.377        repro 2.377          OK
+  lambda_2 (mean of 3 ICs, T=1e4)                            paper 0.674        repro 0.6737         OK
+  lambda_3 (mean of 3 ICs, T=1e4)                            paper 0.000        repro 2.061e-05      OK
+  lambda_4 (mean of 3 ICs, T=1e4)                            paper -15.351      repro -15.35         OK
+  largest standard deviation across ICs (< 0.02)             paper 0.02         repro 0.01773        ~OK
+  sum of exponents                                           paper -12.300      repro -12.3          OK
+  D_KY                                                       paper 3.199        repro 3.199          OK
+
+== Section II-C, Fig. 3: parameter range (r)
+  hyperchaos (lambda_2 > 0.05): lower end of the band        paper 19.1         repro 19.1           ~OK
+  hyperchaos (lambda_2 > 0.05): upper end of the band        paper 29.9         repro 29.8           ~OK
+  r in the band with lambda_2 <= 0.05 (narrow windows)       19.3 28.6 29.2 29.3 29.5 29.6 29.7
+  r > 29.9 with 0.02 < lambda_2 <= 0.05 (marginal)           30.5 31.0
+  largest lambda_2                                           paper 0.79         repro 0.7932         OK
+  r at the largest lambda_2                                  paper 22.3         repro 22.3           ~OK
+  periodic (lambda_1 ~ 0): lower end                         paper 5.2          repro 5.2            OK
+  periodic (lambda_1 ~ 0): upper end                         paper 17.8         repro 17.8           OK
+  chaotic from                                               paper 17.9         repro 17.9           OK
+  periodic windows (|lambda_1| < 0.02) inside the chaotic range 18.6 19.0 19.3
+  nominal r = 22 is hyperchaotic (lambda_2 at r = 22)        paper 0.6          repro 0.6143         ~OK
+
+== Section III, Theorem 1, Table II, Appendix A: absorbing set
+  sigma                                                      paper 8            repro 8              OK
+  s*                                                         paper 0.035        repro 0.035          OK
+  c_E                                                        paper 6.81e-5      repro 6.813e-05      OK
+  chi                                                        paper 0.72         repro 0.72           OK
+  c_1(8)                                                     paper 1.4252       repro 1.425          OK
+  E*                                                         paper 2.361e6      repro 2.361e+06      OK
+  epsilon_0                                                  paper 2.72e-4      repro 2.724e-04      OK
+  M1 (rigorous)                                              paper 534.8        repro 534.8          OK
+  M2 = M4 (rigorous)                                         paper 1852.6       repro 1853           OK
+  M3 (rigorous)                                              paper 1.236e7      repro 1.236e+07      OK
+  E_abs                                                      paper 3.432e6      repro 3.432e+06      OK
+  nu_delta                                                   paper 0.781        repro 0.781          OK
+  nu_G                                                       paper 36.94        repro 36.94          OK
+  g_*                                                        paper 593.05       repro 593            OK
+  E_req                                                      paper 7.86e5       repro 7.865e+05      OK
+  bound of dV_B/dt divided by E at E*                        paper -0.0233      repro -0.02328       OK
+  bound of dV_A/dt divided by E at E*                        paper -2.72e-4     repro -2.724e-04     OK
+  g_G = 17.69/sqrt(3)                                        paper 10.21        repro 10.21          OK
+  max |Pi| on the unit sphere                                paper 30.69        repro 30.69          OK
+  max |-396 u x2 + 156.8 u x4| on the unit sphere            paper 212.96       repro 213            OK
+  max |G| on the unit sphere                                 paper 17.69        repro 17.69          OK
+  max |dE/dt| (no disturbance) on the unit sphere            paper 32           repro 32             OK
+  max |C| on the unit sphere (numerical, <= 18)              paper 18           repro 17.68          ~OK
+  SOS certificate of |C| <= 18: min. eigenvalue of Gram      paper 22.8         repro 22.79          OK
+  identity for dV_A/dt (symbolic)                            paper True         repro True           OK
+  identity for dV_B/dt (symbolic)                            paper True         repro True           OK
+  Remark 1: max D+V/E over 4e5 random states                 paper -0.10        repro -0.1011        OK
+  Remark 1: V decreases everywhere only for E >~ 1e6         sampled max dV/dt/E < 0 for E >= 1.000e+06
+  Prop. 2: q12 cancels in gamma1 + 12 gamma2                 paper True         repro True           OK
+  Prop. 2: axis coefficients (x1 axis)                       paper True         repro True           OK
+  Prop. 2: axis coefficients (x2 axis)                       paper True         repro True           OK
+  Prop. 2: feasible points in random search                  paper 0            repro 0              OK
+  SOS search, weighted degree 6: margins tau*                -1.94e-04 -5.16e-05 -2.66e-04 -5.68e-05  (paper: between -2.7e-4 and -2e-6, no certificate)
+  SOS search, weighted degree 8: margins tau*                -1.75e-06 -1.34e-05 -3.23e-06 -2.13e-06  (paper: between -2.7e-4 and -2e-6, no certificate)
+  Table II, observed supremum M_1 (36 runs)                  paper 2.91         repro 2.91           OK
+  Table II, observed supremum M_2 (36 runs)                  paper 17.29        repro 17.29          OK
+  Table II, observed supremum M_3 (36 runs)                  paper 235.6        repro 235.6          OK
+  Table II, observed supremum M_4 (36 runs)                  paper 22.80        repro 22.8           OK
+  Table II, design box (3.5, 20, 272, 26) vs 1.15 x supremum (3.346, 19.88, 270.9, 26.22)
+
+== Section IV, Table III: constants of Theorems 2-4
+  p3 (minimizes kappa1*)                                     paper 10.5         repro 10.5           OK
+  kappa1*                                                    paper 7.72e5       repro 7.716e+05      OK
+  kappa3*                                                    paper 7258         repro 7258           OK
+  adopted kappa1                                             paper 1.2e6        repro 1.200e+06      OK
+  adopted kappa3                                             paper 7600         repro 7600           OK
+  lambda_min(Q)                                              paper 1.281        repro 1.281          OK
+  mu                                                         paper 0.623        repro 0.623          OK
+  rho_bar (eta = 0)                                          paper 14.61        repro 14.61          OK
+  rho_bar (eta = 0.01)                                       paper 334.7        repro 334.7          OK
+  Theorem 3 bound eps_1 (eta = 0)                            paper 0.513        repro 0.5131         OK
+  Theorem 3 bound eps_2 (eta = 0)                            paper 7.4e-4       repro 7.368e-04      OK
+  Theorem 3 bound eps_3 (eta = 0)                            paper 0.286        repro 0.2861         OK
+  Theorem 3 bound eps_4 (eta = 0)                            paper 1.78         repro 1.778          OK
+  Theorem 3 bound eps_1 (eta = 0.01)                         paper 3.92         repro 3.923          OK
+  Theorem 3 bound eps_2 (eta = 0.01)                         paper 0.0157       repro 0.01568        OK
+  Theorem 3 bound eps_3 (eta = 0.01)                         paper 2.44         repro 2.438          OK
+  Theorem 3 bound eps_4 (eta = 0.01)                         paper 13.6         repro 13.59          OK
+  Remark 2: kappa1* with the rigorous box                    paper 5.1e13       repro 5.094e+13      OK
+  Remark 2: kappa3 with the rigorous box                     paper 5.9e7        repro 5.934e+07      OK
+  LMI, alpha = 0.62: minimal kappa1 with diagonal P          paper 1.14e6       repro 1.145e+06      OK
+  LMI, alpha = 0.62: minimal kappa1 with P34                 paper 5.59e5       repro 5.592e+05      OK
+  design margin over the LMI optimum, %                      paper 12           repro 12.2           OK
+  Theorem 4 design kappa1                                    paper 6.27e5       repro 6.274e+05      OK
+  Theorem 4 design kappa3                                    paper 3511         repro 3511           OK
+  Theorem 4 bound eps_1 (eta = 0.0)                          paper 0.924        repro 0.9238         OK
+  Theorem 4 bound eps_2 (eta = 0.0)                          paper 0.0025       repro 0.00254        OK
+  Theorem 4 bound eps_3 (eta = 0.0)                          paper 0.546        repro 0.5457         OK
+  Theorem 4 bound eps_4 (eta = 0.0)                          paper 3.20         repro 3.2            OK
+  Theorem 4 bound eps_1 (eta = 0.01)                         paper 3.03         repro 3.032          OK
+  Theorem 4 bound eps_2 (eta = 0.01)                         paper 0.0184       repro 0.01844        OK
+  Theorem 4 bound eps_3 (eta = 0.01)                         paper 2.84         repro 2.836          OK
+  Theorem 4 bound eps_4 (eta = 0.01)                         paper 10.6         repro 10.56          OK
+  LMI verified at the 16 vertices / 2e4 samples              max eig = -7.70e-02 / -3.92e-01 (must be <= 0)
+
+== Section V-B, Table III (observed) and Fig. 4: gains of Theorem 2
+  max |e_1| for t > 8, no noise                              paper 0.0377       repro 0.03775        OK
+  max |e_2| for t > 8, no noise                              paper 3.2e-5       repro 3.150e-05      OK
+  max |e_3| for t > 8, no noise                              paper 0.153        repro 0.1527         OK
+  max |e_4| for t > 8, no noise                              paper 0.151        repro 0.1507         OK
+  max |e_1| for t > 8, uniform, eta = 0.01                   paper 0.0382       repro 0.03823        OK
+  max |e_2| for t > 8, uniform, eta = 0.01                   paper 0.0100       repro 0.01001        OK
+  max |e_3| for t > 8, uniform, eta = 0.01                   paper 0.174        repro 0.1737         OK
+  max |e_4| for t > 8, uniform, eta = 0.01                   paper 0.150        repro 0.1499         OK
+  peak of |u| at activation                                  paper 3.6e7        repro 3.570e+07      OK
+  max |u| in steady state (t > 8)                            paper 2.4e4        repro 2.387e+04      ~OK
+  max |e_1| for t > 8, bias eta = 0.01                       paper 0.0518       repro 0.05176        OK
+  max |e_2| for t > 8, bias eta = 0.01                       paper 0.0100       repro 0.01002        OK
+  max |e_3| for t > 8, bias eta = 0.01                       paper 0.283        repro 0.2826         OK
+  max |e_4| for t > 8, bias eta = 0.01                       paper 0.170        repro 0.1702         OK
+
+== Section V-C, Table IV: practical gain kappa1 = 500, kappa3 = 1 (RMS for t > 20)
+  eta = 0    RMS e1                                          paper 0.0059       repro 0.005932       OK
+  eta = 0    RMS e2                                          paper 0.0098       repro 0.009772       OK
+  eta = 0    RMS e3                                          paper 0.096        repro 0.09633        OK
+  eta = 0    RMS e4                                          paper 0.030        repro 0.03023        OK
+  eta = 0    RMS u                                           paper 4.89         repro 4.886          OK
+  eta = 0.01 RMS e1                                          paper 0.0059       repro 0.005941       OK
+  eta = 0.01 RMS e2                                          paper 0.0102       repro 0.01017        OK
+  eta = 0.01 RMS e3                                          paper 0.095        repro 0.09534        OK
+  eta = 0.01 RMS e4                                          paper 0.030        repro 0.03018        OK
+  eta = 0.01 RMS u                                           paper 5.33         repro 5.332          OK
+  eta = 0.05 RMS e1                                          paper 0.0062       repro 0.006202       OK
+  eta = 0.05 RMS e2                                          paper 0.0172       repro 0.01719        OK
+  eta = 0.05 RMS e3                                          paper 0.110        repro 0.1096         OK
+  eta = 0.05 RMS e4                                          paper 0.031        repro 0.03097        OK
+  eta = 0.05 RMS u                                           paper 11.8         repro 11.76          OK
+  eta = 0.1  RMS e1                                          paper 0.0070       repro 0.006971       OK
+  eta = 0.1  RMS e2                                          paper 0.0300       repro 0.02996        OK
+  eta = 0.1  RMS e3                                          paper 0.155        repro 0.1547         OK
+  eta = 0.1  RMS e4                                          paper 0.034        repro 0.03399        OK
+  eta = 0.1  RMS u                                           paper 22.0         repro 21.96          OK
+  eta = 0.2  RMS e1                                          paper 0.0095       repro 0.009453       OK
+  eta = 0.2  RMS e2                                          paper 0.0575       repro 0.05751        OK
+  eta = 0.2  RMS e3                                          paper 0.275        repro 0.275          OK
+  eta = 0.2  RMS e4                                          paper 0.045        repro 0.04474        OK
+  eta = 0.2  RMS u                                           paper 43.1         repro 43.11          OK
+  Fig. 6: |e1|, |e2| < 0.3 for t > (control on at t = 1)     paper 1.09         repro 1.092          OK
+  Fig. 6: y4, y3 follow within ~0.6 and ~1 time unit         last |e4| >= 0.3 at t = 1.58, last |e3| >= 1 at t = 1.74
+
+== Section V-C, Fig. 5: gain sweep, conditional exponent, random initial conditions
+  largest conditional exponent < 0 for kappa1 >~             paper 18           repro 18.36          ~OK
+  control from t = 0: synchronized runs, all kappa1 >= 50    paper 12/12        repro 12/12          OK
+  control from t = 0: synchronized runs, all kappa1 <= 40    paper 0/12         repro 0/12           OK
+  synchronized runs per kappa1                               15:0, 20:0, 30:0, 40:0, 45:12, 50:12, 60:12, 100:12, 200:12, 500:12, 1000:12, 3000:12, 10000:12
+  gain sweep: kappa1 with the smallest RMS errors (paper: e1, e4 ~200-500) e1:200, e2:10000, e3:3000, e4:500
+  gain sweep: failed synchronization (fixed IC)              15, 20, 25, 30, 40
+  ratio kappa1*/kappa1_emp = 7.7e5/50                        paper 1.5e4        repro 1.543e+04      OK
+
+== Section V-D, Table V: configuration of the two schemes
+  benchmark lambda_1 (native time)                           paper 0.094        repro 0.09375        OK
+  benchmark lambda_2 (native time)                           paper 0.000        repro 8.043e-05      OK
+  benchmark lambda_3 (native time)                           paper -0.545       repro -0.5451        OK
+  benchmark lambda_4 (native time)                           paper -1.018       repro -1.018         OK
+  benchmark lambda_5 (native time)                           paper -1.138       repro -1.138         OK
+  benchmark lambda_6 (native time)                           paper -1.759       repro -1.759         OK
+  benchmark D_KY                                             paper 2.17         repro 2.172          OK
+  proposed D_KY (Eq. (5) value)                              paper 3.20         repro 3.199          OK
+  time scaling F (proposed)                                  paper 0.446        repro 0.4461         OK
+  f90 sync. channel, proposed (x2), Hz                       paper 14.1         repro 14.1           OK
+  f90 sync. channel, benchmark (x1), Hz                      paper 14.1         repro 14.1           OK
+  f90 carrier, proposed (x1), Hz                             paper 15.2         repro 15.16          OK
+  f90 carrier, benchmark (x5), Hz                            paper 13.7         repro 13.68          OK
+  lambda_1 in physical time, proposed (Eq. (5) x F), 1/s     paper 1.06         repro 1.06           OK
+  lambda_1 in physical time, benchmark, 1/s                  paper 5.62         repro 5.625          OK
+  carrier std, proposed                                      paper 0.833        repro 0.8326         OK
+  carrier std, benchmark                                     paper 44.70        repro 44.7           OK
+  message amplitude |m|, proposed                            paper 0.0186       repro 0.01863        OK
+  |m|/std(x_c) = 1/44.7, in dB                               paper -33          repro -33.01         ~OK
+  published jamming level as SJR, sync. channel (dB)         paper 39           repro 39.26          ~OK
+  published jamming level as SJR, carrier channel (dB)       paper 39           repro 39.03          ~OK
+  initial carrier error of scenario A / std(x1), proposed    paper 17           repro 16.82          ~OK
+  initial carrier error of scenario A / std(x5), benchmark   paper 0.3          repro 0.3132         OK
+  item 6: carrier error / std(x_c), proposed, %              paper 0.93         repro 0.9346         OK
+  item 6: carrier error / std(x_c), benchmark, %             paper 0.94         repro 0.9445         OK
+  item 6: BER, proposed                                      paper 4.5e-3       repro 0.004511       OK
+  item 6: BER, benchmark                                     paper 4.5e-3       repro 0.004511       OK
+
+== Table VI and Fig. 9: reference scenarios
+  prop A: decoded text                                       paper .x.8..g.g.f.8|?C.|. repro .x.8..g.g.f.8|?C.|. OK
+  prop A: BER_trans                                          paper 0.519        repro 0.5185         OK
+  prop A: BER                                                paper 0.481        repro 0.4811         OK
+  prop A: BER (sample-wise)                                  paper 0.491        repro 0.4906         OK
+  prop B: decoded text                                       paper Secure Transmission repro Secure Transmission OK
+  prop B: BER                                                paper 0.000        repro 0              OK
+  prop B: BER (sample-wise)                                  paper 0.023        repro 0.02256        OK
+  prop B: T_acq median over 40 ICs (s)                       paper 0.70         repro 0.703          OK
+  prop B: T_acq 10th pct. over 40 ICs (s)                    paper 0.33         repro 0.3269         OK
+  prop B: T_acq 90th pct. over 40 ICs (s)                    paper 1.33         repro 1.33           OK
+  gul A: decoded text                                        paper ..`=re Transmission repro ..`=re Transmission OK
+  gul A: BER_trans                                           paper 0.444        repro 0.4444         OK
+  gul A: BER                                                 paper 0.000        repro 0              OK
+  gul A: BER (sample-wise)                                   paper 0.047        repro 0.04717        OK
+  gul B: decoded text                                        paper Secure Transmission repro Secure Transmission OK
+  gul B: BER                                                 paper 0.000        repro 0              OK
+  gul B: BER (sample-wise)                                   paper 0.030        repro 0.03008        OK
+  gul B: T_acq median over 40 ICs (s)                        paper 0.04         repro 0.03923        OK
+  gul B: T_acq 10th pct. over 40 ICs (s)                     paper 0.01         repro 0.01337        OK
+  gul B: T_acq 90th pct. over 40 ICs (s)                     paper 0.06         repro 0.05655        OK
+  prop A: T_acq (not acquired in 2 s)                        paper nan          repro nan            OK
+  gul A: T_acq (s)                                           paper 0.32         repro 0.3183         OK
+  mean BER over 40 random ICs, proposed                      paper 4.1e-3       repro 0.004135       OK
+  mean BER over 40 random ICs, benchmark                     paper 4.3e-3       repro 0.004323       OK
+
+== Table VII, Figs. 10-11: robustness to jamming
+  gauss/sinc: SJR at BER=1e-2 prop                           paper 22.6         repro 22.6           OK
+  gauss/sinc: SJR at BER=1e-2 bench                          paper 20.0         repro 20.03          OK
+  gauss/sinc: SJR at BER=1e-1 prop                           paper 11.2         repro 11.21          OK
+  gauss/sinc: SJR at BER=1e-1 bench                          paper 9.6          repro 9.639          OK
+  gauss/port: SJR at BER=1e-2 prop                           paper 20.0         repro 20.03          OK
+  gauss/port: SJR at BER=1e-2 bench                          paper 22.3         repro 22.33          OK
+  gauss/port: SJR at BER=1e-1 prop                           paper 10.4         repro 10.4           OK
+  gauss/port: SJR at BER=1e-1 bench                          paper 10.5         repro 10.52          OK
+  gauss/ambos: SJR at BER=1e-2 prop                          paper 25.8         repro 25.77          OK
+  gauss/ambos: SJR at BER=1e-2 bench                         paper 25.3         repro 25.27          OK
+  gauss/ambos: SJR at BER=1e-1 prop                          paper 15.1         repro 15.1           OK
+  gauss/ambos: SJR at BER=1e-1 bench                         paper 13.3         repro 13.28          OK
+  tom/sinc: SJR at BER=1e-2 prop                             paper >40          repro >40            OK
+  tom/sinc: SJR at BER=1e-2 bench                            paper >40          repro >40            OK
+  tom/sinc: SJR at BER=1e-1 prop                             paper 37.1         repro 37.14          OK
+  tom/sinc: SJR at BER=1e-1 bench                            paper 37.6         repro 37.57          OK
+  tom/port: SJR at BER=1e-2 prop                             paper >40          repro >40            OK
+  tom/port: SJR at BER=1e-2 bench                            paper >40          repro >40            OK
+  tom/port: SJR at BER=1e-1 prop                             paper 34.9         repro 34.92          OK
+  tom/port: SJR at BER=1e-1 bench                            paper 35.8         repro 35.78          OK
+  tom/ambos: SJR at BER=1e-2 prop                            paper >40          repro >40            OK
+  tom/ambos: SJR at BER=1e-2 bench                           paper >40          repro >40            OK
+  tom/ambos: SJR at BER=1e-1 prop                            paper >40          repro >40            OK
+  tom/ambos: SJR at BER=1e-1 bench                           paper >40          repro >40            OK
+  pulsado/sinc: SJR at BER=1e-2 prop                         paper 23.5         repro 23.53          OK
+  pulsado/sinc: SJR at BER=1e-2 bench                        paper 21.5         repro 21.48          OK
+  pulsado/sinc: SJR at BER=1e-1 prop                         paper 11.3         repro 11.33          OK
+  pulsado/sinc: SJR at BER=1e-1 bench                        paper 7.4          repro 7.405          OK
+  pulsado/port: SJR at BER=1e-2 prop                         paper 21.1         repro 21.12          OK
+  pulsado/port: SJR at BER=1e-2 bench                        paper 25.9         repro 25.89          OK
+  pulsado/port: SJR at BER=1e-1 prop                         paper 7.1          repro 7.136          OK
+  pulsado/port: SJR at BER=1e-1 bench                        paper 7.8          repro 7.843          OK
+  pulsado/ambos: SJR at BER=1e-2 prop                        paper 25.8         repro 25.84          OK
+  pulsado/ambos: SJR at BER=1e-2 bench                       paper 23.9         repro 23.95          OK
+  pulsado/ambos: SJR at BER=1e-1 prop                        paper 13.1         repro 13.11          OK
+  pulsado/ambos: SJR at BER=1e-1 bench                       paper 11.5         repro 11.53          OK
+  attenuation of broadband jamming, proposed (dB)            paper 24.2         repro 24.17          OK
+  attenuation of broadband jamming, benchmark (dB)           paper 25.5         repro 25.47          OK
+  10 Hz tone: gain to the carrier, proposed (dB)             paper 1.3          repro 1.255          OK
+  10 Hz tone: gain to the carrier, benchmark (dB)            paper 1.7          repro 1.71           OK
+  tone on sync. channel, BER at 30 dB, proposed              paper 0.28         repro 0.2782         OK
+  tone on sync. channel, BER at 30 dB, benchmark             paper 0.35         repro 0.3471         OK
+  BER floor (Gaussian, sync. channel, SJR 40 dB; paper: 2-4e-3) prop 2.5e-03, bench 3.8e-03
+  no disturbances: bit errors up to SJR = 30 dB (1596 bits)  paper 0            repro 0              OK
+
+== Table VIII, Fig. 12: confidentiality and key sensitivity
+  prop: legitimate BER                                       paper 0.0050       repro 0.005013       OK
+  prop: Kendall tau (mean)                                   paper 0.007        repro 0.007278       OK
+  prop: Kendall |tau| (max)                                  paper 0.18         repro 0.1788         OK
+  prop: entropy (bits)                                       paper 1.89         repro 1.889          OK
+  prop: direct attack BER                                    paper 0.46         repro 0.4605         OK
+  prop: HP attack BER (min)                                  paper 0.061        repro 0.06078        OK
+  prop: HP cutoff (Hz)                                       paper 60           repro 60             OK
+  prop: key-effective parameters                             paper 9/10         repro 9/10           OK
+  prop: the inert parameter                                  paper c            repro c              OK
+  gul: legitimate BER                                        paper 0.0006       repro 6.266e-04      OK
+  gul: Kendall tau (mean)                                    paper 0.003        repro 0.003257       OK
+  gul: Kendall |tau| (max)                                   paper 0.12         repro 0.1239         OK
+  gul: entropy (bits)                                        paper 1.95         repro 1.952          OK
+  gul: direct attack BER                                     paper 0.47         repro 0.4712         OK
+  gul: HP attack BER (min)                                   paper 0.051        repro 0.05138        OK
+  gul: HP cutoff (Hz)                                        paper 60           repro 60             OK
+  gul: key-effective parameters                              paper 5/8          repro 5/8            OK
+  Gaussian entropy maximum (bits)                            paper 2.047        repro 2.047          OK
+  max BER with 0.1% mismatch, both schemes (<= 8e-3)         paper 8e-3         repro 0.007519       ~OK
+
+== Table X, Appendix C: calibration of the benchmark
+  chosen interpretation                                      paper dist_fora_u_dentro repro dist_fora_u_dentro OK
+  k = 10: max|u|                                             paper 415.0        repro 415            OK
+  k = 10: RMSE of m_hat                                      paper 1.507        repro 1.507          OK
+  k = 10: RMSE, disturbances scaled by F                     paper 28.8         repro 28.83          OK
+  k = 10: E_res                                              paper 1.82         repro 1.816          OK
+  k = 50: max|u|                                             paper 744.1        repro 744.1          OK
+  k = 50: RMSE of m_hat                                      paper 0.680        repro 0.6803         OK
+  k = 50: RMSE, disturbances scaled by F                     paper 24.3         repro 24.33          OK
+  k = 50: E_res                                              paper 2.11         repro 2.105          OK
+  k = 100: max|u|                                            paper 1398.7       repro 1399           OK
+  k = 100: RMSE of m_hat                                     paper 0.654        repro 0.6538         OK
+  k = 100: RMSE, disturbances scaled by F                    paper 24.5         repro 24.5           OK
+  k = 100: E_res                                             paper 2.21         repro 2.207          OK
+  k = 200: max|u|                                            paper 2797.5       repro 2797           OK
+  k = 200: RMSE of m_hat                                     paper 0.647        repro 0.6471         OK
+  k = 200: RMSE, disturbances scaled by F                    paper 24.6         repro 24.6           OK
+  k = 200: E_res                                             paper 2.26         repro 2.259          OK
+  decoded text of the original protocol (scenario A, k = 100) paper ..`=re Transmission repro ..`=re Transmission OK
+  simulations in the jamming study (about 3000)              paper 3000         repro 3026           ~OK
+
+Summary: OK 276, ~OK 14

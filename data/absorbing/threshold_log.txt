@@ -1,0 +1,7 @@
+E=1e+03  max dV/dt / E = +657.185
+E=3e+03  max dV/dt / E = +1088.203
+E=1e+04  max dV/dt / E = +446.973
+E=3e+04  max dV/dt / E = +59.645
+E=1e+05  max dV/dt / E = +7.628
+E=3e+05  max dV/dt / E = +1.808
+E=1e+06  max dV/dt / E = -0.189

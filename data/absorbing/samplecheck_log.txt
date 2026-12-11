@@ -1,0 +1,1 @@
+samples 400000 {'B': 177744, 'A': 222256, 'tie': 0} max(dV/dt)/E over samples = -0.10106826528670963

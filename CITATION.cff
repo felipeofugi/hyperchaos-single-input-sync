@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper below."
+title: "Code and data for: A Hyperchaotic System With Certified Global Dissipativity and Single-Input Synchronization Under Disturbances, Measurement Noise, and Jamming"
+type: software
+license: MIT
+authors:
+  - family-names: Hara
+    given-names: Felipe Ofugi
+    orcid: "https://orcid.org/0009-0000-7844-5083"
+    affiliation: "Graduate Program in Mechatronic Systems (PPMEC), University of Brasília"
+  - family-names: Vargas
+    given-names: José Alfredo Ruiz
+    affiliation: "Graduate Program in Mechatronic Systems (PPMEC), University of Brasília"
+preferred-citation:
+  type: article
+  title: "A Hyperchaotic System With Certified Global Dissipativity and Single-Input Synchronization Under Disturbances, Measurement Noise, and Jamming"
+  authors:
+    - family-names: Hara
+      given-names: Felipe Ofugi
+    - family-names: Vargas
+      given-names: José Alfredo Ruiz
+  journal: "IEEE Access"
+  year: 2026
+  notes: "Submitted. Volume, pages and DOI to be added after publication."

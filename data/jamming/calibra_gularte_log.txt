@@ -1,0 +1,49 @@
+dist_dentro_u_dentro   k=   0.1  max|u|      8.48 (artigo      8.58)  RMSE_m  88.178 ( 91.729)  Eres 166.829 (186.897)  BER [0.444 0.491 0.481]  '·H?p·q·`·x·?`··x·~y'
+dist_dentro_u_dentro   k=   1.0  max|u|     72.73 (artigo     73.46)  RMSE_m  66.295 ( 38.242)  Eres  59.990 ( 76.310)  BER [0.481 0.5   0.496]  '·H?sOq·`·|··p··x0·a'
+dist_dentro_u_dentro   k=  10.0  max|u|    415.44 (artigo    415.97)  RMSE_m  28.827 (  1.009)  Eres  43.543 (  3.138)  BER [0.407 0.491 0.474]  '·`·p·p· ?f··x?·p`?x'
+dist_dentro_u_dentro   k=  25.0  max|u|    616.91 (artigo    621.50)  RMSE_m  24.403 (  0.967)  Eres  44.697 (  2.986)  BER [0.407 0.481 0.466]  '·`·x·p···o···?Y``?x'
+dist_dentro_u_dentro   k=  50.0  max|u|    745.39 (artigo    744.23)  RMSE_m  24.333 (  0.953)  Eres  45.228 (  2.977)  BER [0.444 0.528 0.511]  '·@·x?p········@·@?x'
+dist_dentro_u_dentro   k=  75.0  max|u|   1049.06 (artigo   1057.79)  RMSE_m  24.445 (  0.948)  Eres  45.448 (  2.994)  BER [0.444 0.547 0.526]  '·@·x?p···~····@··?x'
+dist_dentro_u_dentro   k= 100.0  max|u|   1398.74 (artigo   1410.38)  RMSE_m  24.503 (  0.946)  Eres  45.560 (  3.003)  BER [0.444 0.528 0.511]  '·@·x?p···~·>··@··?x'
+dist_dentro_u_dentro   k= 125.0  max|u|   1748.43 (artigo   1762.98)  RMSE_m  24.539 (  0.945)  Eres  45.627 (  3.008)  BER [0.444 0.528 0.511]  '·@·x?p···~·>··@··?x'
+dist_dentro_u_dentro   k= 150.0  max|u|   2098.11 (artigo   2115.58)  RMSE_m  24.564 (  0.944)  Eres  45.670 (  3.012)  BER [0.444 0.528 0.511]  '·@·x?p···~·>··@··?x'
+dist_dentro_u_dentro   k= 200.0  max|u|   2797.49 (artigo   2820.77)  RMSE_m  24.597 (  0.943)  Eres  45.723 (  3.016)  BER [0.444 0.528 0.511]  '·@·x?p···~·>··@··?x'
+   -> erro médio |log(max|u|/artigo)| = 0.007
+
+dist_fora_u_dentro     k=   0.1  max|u|      8.54 (artigo      8.58)  RMSE_m  62.332 ( 91.729)  Eres 113.382 (186.897)  BER [0.407 0.491 0.474]  '··G8}aO|<1~·qf··<3·'
+dist_fora_u_dentro     k=   1.0  max|u|     73.16 (artigo     73.46)  RMSE_m  45.910 ( 38.242)  Eres  83.890 ( 76.310)  BER [0.333 0.443 0.421]  '··G|xq··|·~··@·x|?·'
+dist_fora_u_dentro     k=  10.0  max|u|    415.02 (artigo    415.97)  RMSE_m   1.507 (  1.009)  Eres   1.816 (  3.138)  BER [0.37  0.189 0.226]  '··Op8G`Tvx·rmir3aon'
+dist_fora_u_dentro     k=  25.0  max|u|    615.85 (artigo    621.50)  RMSE_m   0.770 (  0.967)  Eres   1.893 (  2.986)  BER [0.481 0.066 0.15 ]  '···p{e Tvajsmmssaon'
+dist_fora_u_dentro     k=  50.0  max|u|    744.07 (artigo    744.23)  RMSE_m   0.680 (  0.953)  Eres   2.105 (  2.977)  BER [0.481 0.057 0.143]  '··`·sa Tvajsmmssaon'
+dist_fora_u_dentro     k=  75.0  max|u|   1049.06 (artigo   1057.79)  RMSE_m   0.661 (  0.948)  Eres   2.173 (  2.994)  BER [0.444 0.057 0.135]  '··`·sa Tvajsmmssaon'
+dist_fora_u_dentro     k= 100.0  max|u|   1398.74 (artigo   1410.38)  RMSE_m   0.654 (  0.946)  Eres   2.207 (  3.003)  BER [0.481 0.047 0.135]  '··`·sa Trajsmmssaon'
+dist_fora_u_dentro     k= 125.0  max|u|   1748.43 (artigo   1762.98)  RMSE_m   0.650 (  0.945)  Eres   2.228 (  3.008)  BER [0.444 0.038 0.12 ]  '··`=se Trajsmmssaon'
+dist_fora_u_dentro     k= 150.0  max|u|   2098.11 (artigo   2115.58)  RMSE_m   0.649 (  0.944)  Eres   2.241 (  3.012)  BER [0.37  0.038 0.105]  '·_`}se Trajsmmssaon'
+dist_fora_u_dentro     k= 200.0  max|u|   2797.49 (artigo   2820.77)  RMSE_m   0.647 (  0.943)  Eres   2.259 (  3.016)  BER [0.296 0.038 0.09 ]  '·Oa}se Trajsmmssaon'
+   -> erro médio |log(max|u|/artigo)| = 0.006
+
+dist_dentro_u_fora     k=   0.1  max|u|      8.63 (artigo      8.58)  RMSE_m  91.704 ( 91.729)  Eres 209.036 (186.897)  BER [0.519 0.519 0.519]  '·X?xOq·`·x·?`··x·~q'
+dist_dentro_u_fora     k=   1.0  max|u|     86.09 (artigo     73.46)  RMSE_m  91.180 ( 38.242)  Eres 204.024 ( 76.310)  BER [0.519 0.519 0.519]  '·X?xOq·`·x·?`··x·~q'
+dist_dentro_u_fora     k=  10.0  max|u|    838.53 (artigo    415.97)  RMSE_m  84.984 (  1.009)  Eres 139.740 (  3.138)  BER [0.481 0.472 0.474]  '·H?s·q·`·x·?`··x·~x'
+dist_dentro_u_fora     k=  25.0  max|u|   2007.16 (artigo    621.50)  RMSE_m  77.416 (  0.967)  Eres  82.495 (  2.986)  BER [0.481 0.472 0.474]  '·H?s·q·`·x·?`··x8?a'
+dist_dentro_u_fora     k=  50.0  max|u|   3739.82 (artigo    744.23)  RMSE_m  70.847 (  0.953)  Eres  64.865 (  2.977)  BER [0.481 0.481 0.481]  '·H?sOq·`·x··`··x0·a'
+dist_dentro_u_fora     k=  75.0  max|u|   5232.74 (artigo   1057.79)  RMSE_m  61.129 (  0.948)  Eres  55.394 (  2.994)  BER [0.444 0.509 0.496]  '·@?sOq·`·|··p··x0?i'
+dist_dentro_u_fora     k= 100.0  max|u|   6516.64 (artigo   1410.38)  RMSE_m  60.193 (  0.946)  Eres  50.563 (  3.003)  BER [0.481 0.5   0.496]  '·@·sGq·`·x··p8?|0?y'
+dist_dentro_u_fora     k= 125.0  max|u|   7833.56 (artigo   1762.98)  RMSE_m  55.895 (  0.945)  Eres  48.132 (  3.008)  BER [0.444 0.509 0.496]  '·@·qGq·`·x··p??|0?x'
+dist_dentro_u_fora     k= 150.0  max|u|   9169.59 (artigo   2115.58)  RMSE_m  52.645 (  0.944)  Eres  46.517 (  3.012)  BER [0.444 0.528 0.511]  '·@·pGq· ·|··p??| ?x'
+dist_dentro_u_fora     k= 200.0  max|u|  11642.17 (artigo   2820.77)  RMSE_m  47.678 (  0.943)  Eres  44.785 (  3.016)  BER [0.444 0.519 0.504]  '·@·pGq·0·|··p?·~··x'
+   -> erro médio |log(max|u|/artigo)| = 1.116
+
+dist_fora_u_fora       k=   0.1  max|u|      8.69 (artigo      8.58)  RMSE_m  66.039 ( 91.729)  Eres 132.836 (186.897)  BER [0.407 0.415 0.414]  '··G8x1·\·ao@·`p·x?C'
+dist_fora_u_fora       k=   1.0  max|u|     86.66 (artigo     73.46)  RMSE_m  59.101 ( 38.242)  Eres  87.039 ( 76.310)  BER [0.407 0.491 0.474]  '··G8x··_|····```·?{'
+dist_fora_u_fora       k=  10.0  max|u|    844.02 (artigo    415.97)  RMSE_m  56.038 (  1.009)  Eres  39.132 (  3.138)  BER [0.333 0.481 0.451]  '··G}x·~··A~·G@·0··a'
+dist_fora_u_fora       k=  25.0  max|u|   2020.36 (artigo    621.50)  RMSE_m  47.608 (  0.967)  Eres  32.333 (  2.986)  BER [0.37  0.509 0.481]  '··G·8 |8··N··@0····'
+dist_fora_u_fora       k=  50.0  max|u|   3762.42 (artigo    744.23)  RMSE_m  44.891 (  0.953)  Eres  82.875 (  2.977)  BER [0.37  0.387 0.383]  '··G·x·~~·C·a·h<||?·'
+dist_fora_u_fora       k=  75.0  max|u|   5262.02 (artigo   1057.79)  RMSE_m  32.794 (  0.948)  Eres  26.788 (  2.994)  BER [0.37  0.5   0.474]  '··Gx8·····>··@p|~·~'
+dist_fora_u_fora       k= 100.0  max|u|   6550.73 (artigo   1410.38)  RMSE_m  18.137 (  0.946)  Eres  26.017 (  3.003)  BER [0.37  0.481 0.459]  '··Gx8········iv6 ··'
+dist_fora_u_fora       k= 125.0  max|u|   7829.13 (artigo   1762.98)  RMSE_m  17.544 (  0.945)  Eres  16.369 (  3.008)  BER [0.37  0.509 0.481]  '··Gx8····x·|·~··`··'
+dist_fora_u_fora       k= 150.0  max|u|   9164.41 (artigo   2115.58)  RMSE_m  14.414 (  0.944)  Eres  12.821 (  3.012)  BER [0.407 0.434 0.429]  '··Ox8·N·sx·|·iv6 ··'
+dist_fora_u_fora       k= 200.0  max|u|  11635.59 (artigo   2820.77)  RMSE_m  14.772 (  0.943)  Eres   7.006 (  3.016)  BER [0.37  0.509 0.481]  '··Op8·|··x·|·~·3`~·'
+   -> erro médio |log(max|u|/artigo)| = 1.120
+
+Interpretação escolhida: dist_fora_u_dentro

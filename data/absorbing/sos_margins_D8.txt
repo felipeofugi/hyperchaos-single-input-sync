@@ -1,0 +1,5 @@
+bases: W 295, test 581, Gram 46, mult 24  (build 1.5s)
+D=8 lam=0.1 mu0=1 -> optimal tau=-1.7452487086202965e-06 (112.8s)
+D=8 lam=0.1 mu0=100 -> optimal_inaccurate tau=-1.338920383736479e-05 (66.6s)
+D=8 lam=1 mu0=1 -> optimal_inaccurate tau=-3.2273888207340717e-06 (87.2s)
+D=8 lam=1 mu0=100 -> optimal_inaccurate tau=-2.131387452645349e-06 (59.2s)

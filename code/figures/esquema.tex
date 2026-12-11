@@ -1,0 +1,30 @@
+% Diagrama de blocos do esquema de comunicação (Fig. scheme do artigo).
+% Compilar: pdflatex esquema.tex  -> copiar esquema.pdf para figs/artigo/scheme.pdf
+\documentclass[border=2pt]{standalone}
+\usepackage{amsmath}
+\usepackage[T1]{fontenc}
+\usepackage{newtxtext}
+\usepackage{newtxmath}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\begin{document}
+\begin{tikzpicture}[font=\footnotesize,>=Stealth,
+  blk/.style={draw,rounded corners=1.5pt,align=center,inner sep=3pt},
+  sum/.style={draw,circle,inner sep=0.7pt}]
+\node[blk,minimum height=22mm,text width=17mm] (M) at (0,0) {Master\\(transmitter)};
+\node[sum] (Sd) at (2.7,0.6) {$+$};
+\node[sum] (Sc) at (2.7,-0.6) {$+$};
+\node (hd) at (2.7,1.45) {$h_d(t)$};
+\node (hc) at (2.7,-1.45) {$h_c(t)$};
+\node[blk,text width=24mm,minimum height=9mm] (S) at (5.35,0.6) {Slave with control\\$u=-\kappa_1\tilde e_2-\kappa_3\tilde e_2^{\,3}$};
+\node[blk,text width=24mm,minimum height=11mm] (D) at (5.35,-0.85) {Decoder\\$\hat m=\tilde s_c-y_1$\\integrate-and-dump};
+\draw[->] (M.east|-Sd) -- node[above]{$s_d=x_2$} (Sd);
+\draw[->] (M.east|-Sc) -- node[below]{$s_c=x_1+m$} (Sc);
+\draw[->] (hd) -- (Sd);
+\draw[->] (hc) -- (Sc);
+\draw[->] (Sd) -- node[above]{$\tilde s_d$} (S.west|-Sd);
+\draw[->] (Sc) -- node[below,pos=0.45]{$\tilde s_c$} (D.west|-Sc);
+\draw[->] (S) -- node[right]{$y_1$} (D);
+\draw[->] (D.east) -- ++(0.5,0) node[right]{$\hat m$};
+\end{tikzpicture}
+\end{document}
